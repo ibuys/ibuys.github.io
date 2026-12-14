@@ -14,11 +14,18 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5/index.css">
 
+{%- assign has_footnotes = false %}
+{%- if content contains 'class="footnotes"' %}{% assign has_footnotes = true %}{% endif %}
+
+{%- if has_footnotes %}
+<!-- littlefoot footnote popovers, only on pages with footnotes. No dependencies.
+     Its CSS loads before site.css so the theme's overrides win. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/littlefoot@4.1.4/dist/littlefoot.css">
+{%- endif %}
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 
-{%- if content contains 'class="footnotes"' %}
-<!-- Bigfoot, only on pages with footnotes. Bigfoot 2.1.4 needs jQuery 2.x. -->
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/bigfoot/2.1.4/bigfoot.min.js"></script>
+{%- if has_footnotes %}
+<script defer src="https://cdn.jsdelivr.net/npm/littlefoot@4.1.4/dist/littlefoot.js"></script>
 {%- endif %}
+
 <script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>

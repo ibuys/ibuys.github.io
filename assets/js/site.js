@@ -2,7 +2,7 @@
    1. Code blocks: filename captions and copy buttons
    2. Scrollable tables
    3. Permalink anchors on h2/h3
-   4. Bigfoot footnotes (only on pages that have footnotes; see _includes/head.html)
+   4. littlefoot footnotes (only on pages that have footnotes; see _includes/head.html)
    With JS off, everything still reads fine: plain code blocks, plain
    headings and a normal footnote list at the end of the post. */
 
@@ -145,25 +145,33 @@
     });
   }
 
-  /* 4. Bigfoot ----------------------------------------------------------- */
-  function initBigfoot() {
-    if (!window.jQuery || !window.jQuery.bigfoot) return;
-    window.jQuery.bigfoot({
-      actionOriginalFN: "hide",   // hide the end-of-post list (it still prints)
-      positionContent: true,
-      preventPageScroll: true,
-      useFootnoteOnlyOnce: true,
-      // On narrow screens site.css turns the popover into a bottom sheet.
-      // A numbered pill instead of Bigfoot's default ellipsis:
-      buttonMarkup:
-        '<div class="bigfoot-footnote__container">' +
-          '<button class="bigfoot-footnote__button" id="{{SUP:data-footnote-backlink-ref}}"' +
-          ' data-footnote-number="{{FOOTNOTENUM}}"' +
-          ' data-footnote-identifier="{{FOOTNOTEID}}"' +
-          ' aria-label="Footnote {{FOOTNOTENUM}}"' +
-          ' rel="footnote"' +
-          ' data-bigfoot-footnote="{{FOOTNOTECONTENT}}">{{FOOTNOTENUM}}</button>' +
-        '</div>'
+  /* 4. littlefoot ------------------------------------------------------- */
+  function initFootnotes() {
+    var lf = window.littlefoot;
+    if (!lf) return;
+    var init = lf.littlefoot || lf.default || lf;
+    if (typeof init !== "function") return;
+
+    init({
+      activateOnHover: false,      // click/tap to open
+      dismissOnDocumentTouch: true,
+      activateDelay: 0,     // was 100 ms
+      dismissDelay: 150,    // was 500 ms
+      allowMultiple: false,
+      // A numbered pill instead of littlefoot's default ellipsis
+      buttonTemplate:
+        '<button aria-label="Footnote <% number %>" class="littlefoot__button"' +
+        ' id="<% reference %>" title="See footnote <% number %>"><% number %></button>'
+    });
+
+    // littlefoot hides each footnote <li>; hide the now-empty list too,
+    // so the rule above it doesn't hang there. (It still prints.)
+    document.querySelectorAll(".footnotes").forEach(function (box) {
+      var items = box.querySelectorAll("li");
+      var allHidden = items.length && Array.prototype.every.call(items, function (li) {
+        return li.classList.contains("littlefoot--print");
+      });
+      if (allHidden) box.classList.add("littlefoot--print");
     });
   }
 
@@ -171,6 +179,6 @@
     addHeadingAnchors();
     enhanceCode();
     wrapTables();
-    initBigfoot();
+    initFootnotes();
   });
 })();
