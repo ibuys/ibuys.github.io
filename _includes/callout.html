@@ -1,0 +1,9 @@
+{%- comment -%}
+  Usage:
+    {% include callout.html title="Note" content="Text with *Markdown*." %}
+    {% include callout.html type="warning" title="Careful" content="…" %}
+{%- endcomment -%}
+<aside class="callout{% if include.type %} {{ include.type }}{% endif %}">
+  {%- if include.title %}<span class="callout-title">{{ include.title }}</span>{% endif %}
+  {{ include.content | markdownify }}
+</aside>

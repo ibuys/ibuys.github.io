@@ -1,7 +1,4 @@
-    <footer>
-        <p>&copy;&nbsp;2007&ndash;2026 Jonathan Buys<br /></p>
-        <p>ISSN: 2161-8119</p>
-    </footer>
-    
-</body>
-</html>
+<footer class="site-footer">
+  <span>© {{ site.time | date: "%Y" }} {{ site.author.name }}</span>
+  <span><a href="{{ '/feed.xml' | relative_url }}">Atom feed</a> · <a href="{{ '/styleguide/' | relative_url }}">Style guide</a></span>
+</footer>

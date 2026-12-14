@@ -1,16 +1,41 @@
 ---
 layout: default
 ---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign wpm = site.words_per_minute | default: 230 -%}
+{%- assign minutes = words | divided_by: wpm | at_least: 1 -%}
+<article class="prose">
 
-	<article>
-	    <h3>{{ page.title }}</h3>
-	    <time datetime="{{ page.date | date_to_xmlschema }}" pubdate="pubdate">{{ page.date | date: "%B %-d, %Y" }}</time>
+  <header class="post-header">
+    {%- if page.topic or page.series %}
+    <p class="kicker">
+      {%- if page.topic %}<a href="{{ '/' | relative_url }}">{{ page.topic }}</a>{% endif -%}
+      {%- if page.topic and page.series %} · {% endif -%}
+      {%- if page.series %}{% if page.series_part %}Part {{ page.series_part }} of {% endif %}“{{ page.series }}”{% endif -%}
+    </p>
+    {%- endif %}
+    <h1 class="post-title">{{ page.title | escape }}</h1>
+    {%- if page.description %}
+    <p class="dek">{{ page.description | escape }}</p>
+    {%- endif %}
+    <div class="byline">
+      <span>{{ page.author | default: site.author.name }}</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <span>{% if page.draft %}Draft · {% endif %}{{ minutes }} min read</span>
+    </div>
+  </header>
 
-		{{content}}
-	</article>
+  {{ content }}
 
-  <div class="article-list-tags">
-	{% for tag in page.tags %}
-	  <a href="{{ 'tag/' | relative_url }}{{ tag }}">{{ tag }}</a>
-	{% endfor %}
-  </div>
+  {%- if page.previous or page.next %}
+  <nav class="post-nav" aria-label="More writing">
+    {%- if page.previous %}
+    <a class="prev" href="{{ page.previous.url | relative_url }}"><span class="dir">← Older</span>{{ page.previous.title | escape }}</a>
+    {%- else %}<span></span>{% endif %}
+    {%- if page.next %}
+    <a class="next" href="{{ page.next.url | relative_url }}"><span class="dir">Newer →</span>{{ page.next.title | escape }}</a>
+    {%- endif %}
+  </nav>
+  {%- endif %}
+
+</article>

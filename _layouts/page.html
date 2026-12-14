@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article class="prose">
+  <header class="post-header">
+    {%- if page.kicker %}<p class="kicker">{{ page.kicker }}</p>{% endif %}
+    <h1 class="post-title">{{ page.title | escape }}</h1>
+    {%- if page.description %}<p class="dek">{{ page.description | escape }}</p>{% endif %}
+  </header>
+
+  {{ content }}
+</article>

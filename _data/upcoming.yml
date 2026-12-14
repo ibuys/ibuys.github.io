@@ -1,0 +1,22 @@
+# Planned posts shown as "Coming soon" on the home page.
+# Remove an entry when the real post goes into _posts/.
+
+- title: Bits on a Wire
+  topic: Networking
+  description: How a gigabit Ethernet card turns five voltage levels on four pairs of copper into a billion bits a second.
+
+- title: Decoding TCP/IP
+  topic: Networking
+  description: Following a single request through every header it picks up along the way.
+
+- title: A Deep Dive into IPv6
+  topic: Networking
+  description: Addresses, neighbor discovery and the things that work differently from v4.
+
+- title: Understanding Docker
+  topic: Containers
+  description: Namespaces, cgroups and layered filesystems, or what a container actually is.
+
+- title: Why I Never Adopted Kubernetes or Terraform
+  topic: Decisions
+  description: The argument, one premise at a time.

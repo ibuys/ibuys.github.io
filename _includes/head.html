@@ -1,20 +1,24 @@
-<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)">
+{% seo %}
+{% feed_meta %}
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
 
-<html lang="en">
-<head>
-    <meta charset="utf-8">
+<!-- Fonts: self-host these before launch (see README) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-serif-4@5/opsz.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-serif-4@5/opsz-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5/index.css">
 
-	<title>jb&hellip;&nbsp;{{ page.title }}</title>
-    <meta name="description" content="a weblog by Jonathan Buys" />
-    <meta name="author" content="Jonathan Buys" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 
-    <link rel="stylesheet" href="/css/styles.css"/>
-	<link rel="icon" href="/favicon.ico?v=2" />
-
-    <link rel=alternate type=application/rss+xml title=RSS href=https://jonathanbuys.com/atom.xml />
-    <link rel=alternate type=application/json title="jonathanbuys.com feed" href=https://jonathanbuys.com/feed.json />
-    <link rel="canonical" href="{{ page.url | absolute_url }}" />
-
-</head>
-<body>
+{%- if content contains 'class="footnotes"' %}
+<!-- Bigfoot, only on pages with footnotes. Bigfoot 2.1.4 needs jQuery 2.x. -->
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/bigfoot/2.1.4/bigfoot.min.js"></script>
+{%- endif %}
+<script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>

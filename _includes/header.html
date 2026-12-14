@@ -1,4 +1,10 @@
-    <header>
-        <span id=biglink><a href="/">jb…</a></span>
-        <span id=bigbyline>a weblog by Jonathan Buys</span>
-    </header>
+<header class="site-header">
+  <a class="wordmark" href="{{ '/' | relative_url }}">sourceport<span class="tld">.net</span><span class="cursor">_</span></a>
+  <nav class="site-nav" aria-label="Site">
+    <ul>
+      <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.layout == 'post' %} aria-current="page"{% endif %}>Writing</a></li>
+      <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
+      <li><a href="{{ '/feed.xml' | relative_url }}">Feed</a></li>
+    </ul>
+  </nav>
+</header>

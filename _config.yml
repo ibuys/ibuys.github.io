@@ -1,56 +1,58 @@
-# Site settings
-title: jb…
-email: desk@jonathanbuys.com
-description: > # this means to ignore newlines until "baseurl:"
-  Today is not that day. 
-baseurl: "" # the subpath of your site, e.g. /blog/
-url: "https://jonathanbuys.com" # the base hostname & protocol for your site
-github_username:  ibuys
+# sourceport.net — Jekyll config (works with GitHub Pages' built-in build)
 
-# Build settings
-exclude: [CNAME, Gemfile, Gemfile.lock]
-markdown: kramdown
-kramdown:
-  input: GFM # Enable GitHub Flavored Markdown
+title: sourceport
+tagline: notes from the wire up
+description: >-
+  Long-form technical writing on networking, infrastructure and the
+  decisions behind them.
+url: "https://sourceport.net"
+baseurl: ""
+lang: en
+timezone: America/Chicago
 
-inter_post_navigation: true
-highlighter: rouge
+author:
+  name: Jonathan Buys
+  email: hello@sourceport.net      # shown on the About page; change or remove
+
+# Short text for the home page, above the post list (Markdown is fine)
+intro: >-
+  **sourceport** is a notebook about how computers actually talk to each
+  other, from voltages on copper up through packets and containers, and
+  about the practical decisions involved in running them.
+
 permalink: /:title/
+words_per_minute: 230
 
-# Plugins
-gems: [jekyll-paginate]
-plugins: [jekyll-paginate]
-paginate: 10 # Post excerpts by page
-paginate_path: "/page/:num" # Default was "/page:num/"
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  syntax_highlighter: rouge
+  # Plain-text return arrow; the default renders as an emoji on iOS
+  footnote_backlink: "↩&#xFE0E;"
 
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
 
-# Navigation
-navigation:
-  - slug: /
-    label: Home
-  - slug: /microblog
-    label: Tweet
-  - slug: /about
-    label: About
-  - slug: /contact
-    label: Contact
-  - slug: /archive/
-    label: Archive
-  - slug: /100books
-    label: Reading
-
-collections:
-  my_tags:
-    output: true
-    permalink: /tag/:slug/
-  microblog:
-    output: true
-    permalink: /microblog/:year/:month/:slug/
+feed:
+  path: feed.xml
 
 defaults:
-  -
-    scope:
-      path: ""
-      type: my_tags
-    values:
-      layout: articles_by_tag
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: drafts }
+    values: { layout: post }
+  - scope: { path: "" }
+    values: { layout: page }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - .jekyll-cache
